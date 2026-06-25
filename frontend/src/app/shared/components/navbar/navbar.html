@@ -1,0 +1,48 @@
+<header class="navbar" [class.scrolled]="scrolled()">
+  <div class="container navbar__inner">
+    <!-- Logo -->
+    <a routerLink="/" class="navbar__logo" (click)="closeMobile()">
+      <span class="navbar__logo-text">NextCar</span>
+      <span class="navbar__logo-sub">Cluj</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="navbar__links" aria-label="Navigare principală">
+      @for (link of navLinks; track link.href) {
+        <a
+          [routerLink]="link.href"
+          routerLinkActive="active"
+          class="navbar__link"
+        >{{ link.label }}</a>
+      }
+    </nav>
+
+    <!-- CTA + burger -->
+    <div class="navbar__actions">
+      <a routerLink="/contact" class="btn-primary navbar__cta">Contactează-ne</a>
+      <button
+        class="navbar__burger"
+        [class.open]="mobileOpen()"
+        (click)="toggleMobile()"
+        aria-label="Meniu"
+        [attr.aria-expanded]="mobileOpen()"
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  @if (mobileOpen()) {
+    <nav class="navbar__mobile" aria-label="Navigare mobilă">
+      @for (link of navLinks; track link.href) {
+        <a
+          [routerLink]="link.href"
+          class="navbar__mobile-link"
+          (click)="closeMobile()"
+        >{{ link.label }}</a>
+      }
+      <a routerLink="/contact" class="btn-primary" (click)="closeMobile()">Contactează-ne</a>
+    </nav>
+  }
+</header>

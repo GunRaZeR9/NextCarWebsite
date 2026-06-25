@@ -1,0 +1,45 @@
+<article class="car-card" [routerLink]="['/auto-stoc', car.slug]">
+  <div class="car-card__image-wrap">
+    <img
+      [src]="coverImage"
+      [alt]="car.brand + ' ' + car.model"
+      class="car-card__image"
+      loading="lazy"
+    />
+    <span class="car-card__brand-badge">{{ car.brand }}</span>
+    @if (car.is_top_seller) {
+      <span class="car-card__badge car-card__badge--seller">Top</span>
+    }
+  </div>
+
+  <div class="car-card__body">
+    <div class="car-card__title-row">
+      <h3 class="car-card__title">{{ car.brand }} {{ car.model }}</h3>
+      <span class="car-card__year">{{ car.year }}</span>
+    </div>
+
+    <div class="car-card__specs">
+      <span>{{ car.km | number:'1.0-0' }} km</span>
+      <span class="dot">·</span>
+      <span>{{ transmissionLabel }}</span>
+      <span class="dot">·</span>
+      <span>{{ fuelLabel }}</span>
+      @if (car.engine_cm3) {
+        <span class="dot">·</span>
+        <span>{{ car.engine_cm3 | number:'1.0-0' }} cm³</span>
+      }
+    </div>
+
+    <div class="car-card__pricing">
+      <span class="car-card__price">{{ car.price | formatPrice }}</span>
+      @if (car.monthly_rate) {
+        <span class="car-card__rate">sau {{ car.monthly_rate | formatPrice }} / lună</span>
+      }
+    </div>
+
+    <div class="car-card__footer">
+      <span class="car-card__tva">TVA {{ car.tva_type }}</span>
+      <span class="btn-outline car-card__cta">Detalii</span>
+    </div>
+  </div>
+</article>

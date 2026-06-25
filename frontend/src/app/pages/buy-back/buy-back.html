@@ -1,0 +1,55 @@
+<div class="static-page container">
+  <h1 class="static-page__title">Buy-back</h1>
+
+  @if (content()) {
+    <div class="static-page__content">
+      <p>{{ content()!['intro'] }}</p>
+    </div>
+  } @else {
+    <div class="static-info">
+      <p class="static-info__intro">
+        Vindeți mașina actuală și cumpărați alta — totul într-un singur loc.
+        Evaluăm corect, plătim rapid, fără comisioane ascunse.
+      </p>
+
+      <div class="static-info__features">
+        <div class="static-info__feature">
+          <div class="static-info__feature-icon">⚖️</div>
+          <h3>Evaluare corectă</h3>
+          <p>Prețul bazat pe piață, transparent și argumentat.</p>
+        </div>
+        <div class="static-info__feature">
+          <div class="static-info__feature-icon">⚡</div>
+          <h3>Proces rapid</h3>
+          <p>Evaluare în aceeași zi. Banii sau creditul — imediat.</p>
+        </div>
+        <div class="static-info__feature">
+          <div class="static-info__feature-icon">🚗</div>
+          <h3>Orice marcă</h3>
+          <p>Cumpărăm orice mașină indiferent de marcă, an sau stare.</p>
+        </div>
+        <div class="static-info__feature">
+          <div class="static-info__feature-icon">💰</div>
+          <h3>Fără comisioane</h3>
+          <p>Valoarea oferită este suma pe care o primiți.</p>
+        </div>
+      </div>
+
+      <div class="static-info__steps">
+        <h2>Cum funcționează buy-back-ul</h2>
+        <ol>
+          <li><strong>Aduceți mașina</strong> — Sau trimiteți detalii online pentru o estimare.</li>
+          <li><strong>Evaluare tehnică</strong> — Inspecție completă la sediul nostru.</li>
+          <li><strong>Primești oferta</strong> — Prețul final, ferm, în scris.</li>
+          <li><strong>Tranzacție</strong> — Cash sau credit pentru o mașină din stoc.</li>
+        </ol>
+      </div>
+
+      <div class="static-info__cta">
+        <p>Trimiteți datele mașinii și vă contactăm cu o estimare în câteva ore.</p>
+        <a routerLink="/contact" class="btn-primary">Solicită evaluare</a>
+        <a routerLink="/auto-stoc" class="btn-outline">Caută mașina nouă</a>
+      </div>
+    </div>
+  }
+</div>

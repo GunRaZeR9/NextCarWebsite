@@ -1,0 +1,288 @@
+<div class="car-detail-page">
+
+  @if (loading()) {
+    <div class="car-detail-loading container">
+      <p>Se încarcă...</p>
+    </div>
+  } @else {
+    @if (car(); as c) {
+
+    <!-- Breadcrumb -->
+    <nav class="car-detail-breadcrumb" aria-label="Breadcrumb">
+      <div class="container">
+        <ol class="breadcrumb-list">
+          <li><a routerLink="/">Acasă</a></li>
+          <li class="breadcrumb-list__sep">›</li>
+          <li><a routerLink="/auto-stoc">Auto stoc</a></li>
+          <li class="breadcrumb-list__sep">›</li>
+          <li aria-current="page">{{ c.brand }} {{ c.model }}</li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- Main two-column layout -->
+    <div class="car-detail-layout">
+      <div class="container car-detail-layout__inner">
+
+        <!-- Gallery -->
+        <div class="gallery">
+          <div class="gallery__main"
+               role="button" tabindex="0"
+               (click)="openLightbox(activeImage())"
+               (keydown.enter)="openLightbox(activeImage())"
+               [attr.aria-label]="'Deschide galeria: ' + c.brand + ' ' + c.model">
+            @if (c.images.length > 0) {
+              <img [src]="imageUrl(c.images[activeImage()].filename)"
+                   [alt]="c.brand + ' ' + c.model + ' - fotografie ' + (activeImage() + 1)"
+                   loading="eager" />
+            } @else {
+              <img src="/assets/icons/car-placeholder.svg" [alt]="c.brand + ' ' + c.model" />
+            }
+
+            @if (c.images.length > 1) {
+              <button class="gallery__nav gallery__nav--prev"
+                      (click)="$event.stopPropagation(); prevImage()"
+                      aria-label="Imaginea anterioară">‹</button>
+              <button class="gallery__nav gallery__nav--next"
+                      (click)="$event.stopPropagation(); nextImage()"
+                      aria-label="Imaginea următoare">›</button>
+            }
+
+            <span class="gallery__counter">{{ activeImage() + 1 }} / {{ c.images.length || 1 }}</span>
+
+            <button class="gallery__expand"
+                    (click)="$event.stopPropagation(); openLightbox(activeImage())">
+              ⊞ Galerie foto
+            </button>
+          </div>
+
+          @if (c.images.length > 1) {
+            <div class="gallery__thumbs">
+              @for (img of c.images; track img.id; let i = $index) {
+                <button class="gallery__thumb" [class.active]="activeImage() === i"
+                        (click)="setActive(i)"
+                        [attr.aria-label]="'Fotografie ' + (i + 1)">
+                  <img [src]="imageUrl(img.filename)"
+                       [alt]="c.brand + ' ' + c.model + ' foto ' + (i + 1)"
+                       loading="lazy" />
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Info Panel -->
+        <div class="car-info-panel">
+
+          <div class="car-info-panel__badges">
+            <span class="badge badge--green">În stoc</span>
+            @if (c.is_top_seller) {
+              <span class="badge badge--gold">Top vânzare</span>
+            }
+          </div>
+
+          <div>
+            <p class="car-info-panel__brand">{{ c.brand }}</p>
+            <h1 class="car-info-panel__title">{{ c.model }}</h1>
+            <p class="car-info-panel__subtitle">{{ c.year }} · {{ c.transmission }} · {{ c.fuel_type }}</p>
+          </div>
+
+          <!-- Price block -->
+          <div class="price-block">
+            <div class="price-block__main">
+              <span class="price-block__currency">€</span>{{ c.price | formatPrice }}
+            </div>
+            @if (c.monthly_rate) {
+              <p class="price-block__monthly">
+                sau <strong>€ {{ c.monthly_rate | formatPrice }}</strong> / lună
+              </p>
+            }
+            <span class="price-block__tva">TVA {{ c.tva_type }}</span>
+          </div>
+
+          <!-- Key specs inline -->
+          <div class="key-specs-row">
+            <span class="key-spec">{{ c.year }}</span>
+            <span class="key-spec-sep">·</span>
+            <span class="key-spec">{{ c.km | number:'1.0-0' }} km</span>
+            <span class="key-spec-sep">·</span>
+            <span class="key-spec">{{ c.transmission }}</span>
+          </div>
+
+          <!-- CTAs -->
+          <div class="car-info-panel__ctas">
+            <a href="#contact-form" class="btn-primary"
+               style="width:100%; justify-content:center; display:flex;">
+              Contactează-ne
+            </a>
+            <a routerLink="/finantare" class="btn-outline"
+               style="width:100%; justify-content:center; display:flex;">
+              Solicită finanțare
+            </a>
+          </div>
+
+          <!-- Dealer info -->
+          <div class="dealer-contact">
+            <a href="tel:+40700000000" class="dealer-contact__item">
+              <div class="dealer-contact__icon">📞</div>
+              <div>
+                <p class="dealer-contact__label">Telefon</p>
+                <p class="dealer-contact__value">+40 700 000 000</p>
+              </div>
+            </a>
+            <div class="dealer-contact__item">
+              <div class="dealer-contact__icon">📍</div>
+              <div>
+                <p class="dealer-contact__label">Locație</p>
+                <p class="dealer-contact__value">Str Intre Lacuri Nr.6, Cluj-Napoca</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specs Grid -->
+    <section class="specs-section">
+      <div class="container">
+        <h2 class="specs-section__title">Specificații tehnice</h2>
+        <div class="specs-grid">
+          @for (spec of carSpecs(); track spec.label) {
+            <div class="spec-cell">
+              <p class="spec-cell__label">{{ spec.label }}</p>
+              <p class="spec-cell__value">{{ spec.value }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Description -->
+    @if (c.description) {
+      <section class="description-section">
+        <div class="container">
+          <h2 class="description-section__title">Descriere</h2>
+          <div class="description-body">
+            <p>{{ c.description }}</p>
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- Contact Form -->
+    <section class="contact-form-section" id="contact-form">
+      <div class="container">
+        <div class="contact-form-section__inner">
+          <span class="section-label">Interesat?</span>
+          <h2 class="contact-form-section__title">Trimite un mesaj</h2>
+          <p class="contact-form-section__subtitle">Te contactăm în cel mult 2 ore.</p>
+
+          @if (submitted()) {
+            <div class="form-success">
+              <span class="form-success__icon">✓</span>
+              <p>Mesajul a fost trimis! Te vom contacta în curând.</p>
+            </div>
+          } @else {
+            <form [formGroup]="contactForm" (ngSubmit)="submitContact()">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="input-label" for="cd-name">Nume complet *</label>
+                  <input class="input-field" id="cd-name" type="text"
+                         formControlName="name"
+                         placeholder="Ion Popescu"
+                         [class.input-field--error]="isInvalid('name')" />
+                  @if (isInvalid('name')) {
+                    <span class="input-error-msg">Numele este obligatoriu.</span>
+                  }
+                </div>
+
+                <div class="form-field">
+                  <label class="input-label" for="cd-phone">Telefon *</label>
+                  <input class="input-field" id="cd-phone" type="tel"
+                         formControlName="phone"
+                         placeholder="+40 7XX XXX XXX"
+                         [class.input-field--error]="isInvalid('phone')" />
+                  @if (isInvalid('phone')) {
+                    <span class="input-error-msg">Numărul de telefon este obligatoriu.</span>
+                  }
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label class="input-label" for="cd-message">Mesaj</label>
+                  <textarea class="input-field" id="cd-message"
+                            formControlName="message"
+                            rows="4"
+                            placeholder="Sunt interesat de acest vehicul. Vă rog să mă contactați."></textarea>
+                </div>
+              </div>
+
+              <input type="hidden" formControlName="carSlug" />
+              <input type="hidden" formControlName="carName" />
+
+              <div class="form-submit-row">
+                <p class="form-privacy">Datele tale nu vor fi partajate cu terți.</p>
+                <button type="submit" class="btn-primary" [disabled]="submitting()">
+                  {{ submitting() ? 'Se trimite...' : 'Trimite mesajul' }}
+                </button>
+              </div>
+            </form>
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Similar Cars -->
+    @if (similarCars().length > 0) {
+      <section class="similar-cars-section">
+        <div class="container">
+          <span class="section-label">Descoperă mai mult</span>
+          <h2 class="similar-cars-section__title">Mașini similare</h2>
+          <div class="similar-cars-grid">
+            @for (similar of similarCars(); track similar.id) {
+              <app-car-card [car]="similar" />
+            }
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- Lightbox -->
+    @if (lightboxOpen()) {
+      <div class="lightbox" role="dialog" aria-modal="true"
+           [attr.aria-label]="'Galerie foto: ' + c.brand + ' ' + c.model">
+        <div class="lightbox__backdrop" (click)="closeLightbox()"></div>
+
+        <div class="lightbox__content">
+          <button class="lightbox__close" (click)="closeLightbox()"
+                  aria-label="Închide galeria">✕</button>
+
+          <div class="lightbox__main">
+            @if (c.images[activeImage()]; as img) {
+              <img [src]="imageUrl(img.filename)"
+                   [alt]="c.brand + ' ' + c.model + ' - fotografie ' + (activeImage() + 1)" />
+            }
+          </div>
+
+          <p class="lightbox__counter">{{ activeImage() + 1 }} / {{ c.images.length }}</p>
+
+          @if (c.images.length > 1) {
+            <button class="lightbox__prev" (click)="prevImage()"
+                    aria-label="Imaginea anterioară">‹</button>
+            <button class="lightbox__next" (click)="nextImage()"
+                    aria-label="Imaginea următoare">›</button>
+          }
+        </div>
+      </div>
+    }
+
+    } @else {
+      <div class="car-not-found container">
+        <div class="car-not-found__icon">🚗</div>
+        <h1 class="car-not-found__title">Mașina nu mai este disponibilă</h1>
+        <p class="car-not-found__text">Vehiculul căutat a fost vândut sau nu există.</p>
+        <a routerLink="/auto-stoc" class="btn-primary">Vezi toate mașinile</a>
+      </div>
+    }
+  }
+
+</div>

@@ -1,0 +1,51 @@
+<div class="contact container">
+  <h1 class="contact__title">Contact</h1>
+  <div class="contact__grid">
+    <div class="contact__info">
+      <p class="section-label">Vizitează-ne</p>
+      <h2 class="contact__sub">NextCar Cluj</h2>
+      <p class="contact__address">Str Intre Lacuri Nr.6, Cluj-Napoca, 400591</p>
+      <a href="tel:+40700000000" class="contact__phone">+40 700 000 000</a>
+      <div class="contact__map">
+        <iframe
+          title="NextCar Cluj pe hartă"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2732.0!2d23.5975!3d46.7712!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47490d8e1cf53b4f%3A0x1!2sStrada+%C3%8Entre+Lacuri+6%2C+Cluj-Napoca!5e0!3m2!1sro!2sro!4v1700000000000!5m2!1sro!2sro"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <form class="contact__form" [formGroup]="form" (ngSubmit)="submit()">
+      @if (sent()) {
+        <p class="contact__success">Mesajul a fost trimis! Îți vom răspunde în curând.</p>
+      } @else {
+        <div class="form-group">
+          <label for="name">Nume *</label>
+          <input id="name" type="text" formControlName="name" placeholder="Numele tău" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input id="email" type="email" formControlName="email" placeholder="email@exemplu.ro" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Telefon *</label>
+            <input id="phone" type="tel" formControlName="phone" placeholder="07XX XXX XXX" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="message">Mesaj *</label>
+          <textarea id="message" formControlName="message" rows="5" placeholder="Scrie mesajul tău..."></textarea>
+        </div>
+        @if (error()) {
+          <p class="contact__error">{{ error() }}</p>
+        }
+        <button type="submit" class="btn-primary" [disabled]="sending() || form.invalid">
+          {{ sending() ? 'Se trimite...' : 'Trimite mesajul' }}
+        </button>
+      }
+    </form>
+  </div>
+</div>

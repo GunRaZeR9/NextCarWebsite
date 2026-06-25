@@ -1,0 +1,55 @@
+.clienti {
+  padding-top: calc(80px + var(--space-12));
+  padding-bottom: var(--space-24);
+
+  &__title { font-size: var(--text-4xl); font-weight: 700; margin-bottom: var(--space-3); }
+
+  &__subtitle {
+    color: var(--color-text-secondary);
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-12);
+  }
+
+  &__grid {
+    display: grid;
+    gap: var(--space-6);
+    @media (min-width: 640px) { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 1024px) { grid-template-columns: repeat(3, 1fr); }
+  }
+}
+
+.testimonial {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+
+  &__stars {
+    display: flex;
+    gap: 2px;
+    margin-bottom: var(--space-1);
+  }
+
+  &__star {
+    font-size: 1.1rem;
+    color: var(--color-border);
+
+    &--filled { color: var(--color-primary); }
+  }
+
+  &__text { color: var(--color-text-secondary); line-height: var(--leading-loose); flex: 1; }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-4);
+
+    strong { color: var(--color-text-primary); font-size: var(--text-sm); }
+    span { color: var(--color-primary); font-size: var(--text-xs); }
+  }
+}

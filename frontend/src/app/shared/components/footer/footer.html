@@ -1,0 +1,25 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="footer__logo">NextCar <span class="gold">Cluj</span></span>
+      <p class="footer__tagline">Mașini premium. Servicii de încredere.</p>
+      <div class="footer__contact">
+        <a href="tel:+40700000000" class="footer__contact-link">+40 700 000 000</a>
+        <span class="footer__contact-link">Str Intre Lacuri Nr.6, Cluj-Napoca 400591</span>
+        <a href="mailto:nextcarcluj&#64;gmail.com" class="footer__contact-link">nextcarcluj&#64;gmail.com</a>
+      </div>
+    </div>
+
+    <nav class="footer__nav" aria-label="Footer">
+      @for (link of links; track link.href) {
+        <a [routerLink]="link.href" class="footer__link">{{ link.label }}</a>
+      }
+    </nav>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container">
+      <p>© {{ year }} NextCar Cluj. Toate drepturile rezervate.</p>
+    </div>
+  </div>
+</footer>

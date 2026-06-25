@@ -1,0 +1,21 @@
+<div class="clienti container">
+  <p class="section-label">Ce spun clienții noștri</p>
+  <h1 class="clienti__title">Clienți mulțumiți</h1>
+  <p class="clienti__subtitle">Peste 500 de clienți satisfăcuți. Citiți experiențele lor cu NextCar Cluj.</p>
+  <div class="clienti__grid">
+    @for (t of testimonials; track t.name) {
+      <div class="testimonial">
+        <div class="testimonial__stars">
+          @for (star of starsArray; track star) {
+            <span class="testimonial__star" [class.testimonial__star--filled]="star <= t.stars">★</span>
+          }
+        </div>
+        <p class="testimonial__text">"{{ t.text }}"</p>
+        <div class="testimonial__footer">
+          <strong>{{ t.name }}</strong>
+          <span>{{ t.car }}</span>
+        </div>
+      </div>
+    }
+  </div>
+</div>

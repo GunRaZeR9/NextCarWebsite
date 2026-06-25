@@ -1,0 +1,131 @@
+<!-- ── HERO ────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+
+  <div class="hero__content container">
+    <p class="hero__overline">Mașini premium</p>
+    <h1 class="hero__title">
+      Mașini auto premium<br>
+      <span class="gold">în Cluj-Napoca</span>
+    </h1>
+    <p class="hero__subtitle">
+      Stoc verificat. Garanție inclusă. Finanțare rapidă.
+    </p>
+    <div class="hero__actions">
+      <a routerLink="/auto-stoc" class="btn-primary btn--lg">Vezi stocul</a>
+      <a routerLink="/contact" class="btn-outline btn--lg">Contactează-ne</a>
+    </div>
+  </div>
+
+  <!-- Quick search widget -->
+  <div class="hero-filter" role="search" aria-label="Căutare rapidă mașini">
+    <select class="hero-filter__select" [(ngModel)]="filterBrand" aria-label="Marcă">
+      <option value="">Marcă</option>
+      @for (b of brands; track b) {
+        <option [value]="b">{{ b }}</option>
+      }
+    </select>
+
+    <select class="hero-filter__select" [(ngModel)]="filterYear" aria-label="An">
+      <option value="">An</option>
+      @for (y of years; track y) {
+        <option [value]="y">{{ y }}</option>
+      }
+    </select>
+
+    <select class="hero-filter__select" [(ngModel)]="filterFuelType" aria-label="Combustibil">
+      <option value="">Combustibil</option>
+      <option value="benzina">Benzină</option>
+      <option value="diesel">Diesel</option>
+      <option value="hybrid">Hibrid</option>
+      <option value="electric">Electric</option>
+      <option value="gpl">GPL</option>
+    </select>
+
+    <select class="hero-filter__select" [(ngModel)]="filterPriceMax" aria-label="Preț maxim">
+      <option value="">Preț max</option>
+      <option value="5000">sub 5.000 €</option>
+      <option value="10000">sub 10.000 €</option>
+      <option value="15000">sub 15.000 €</option>
+      <option value="25000">sub 25.000 €</option>
+      <option value="50000">sub 50.000 €</option>
+    </select>
+
+    <button class="btn-primary hero-filter__btn" (click)="search()">Caută</button>
+  </div>
+
+  <div class="hero__scroll-hint" aria-hidden="true">↓</div>
+</section>
+
+<!-- ── DE CE SĂ NE ALEGI ─────────────────────────── -->
+<section class="section why-us">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">De ce noi</span>
+      <h2 class="section-title">De ce să ne alegi pe noi?</h2>
+      <p class="section-subtitle">Peste 10 ani de experiență în piața auto din Cluj.</p>
+    </div>
+
+    <div class="features-grid">
+      @for (card of featureCards; track card.title; let i = $index) {
+        <div class="feature-card">
+          <div class="feature-card__num">{{ i + 1 }}</div>
+          <h3 class="feature-card__title">{{ card.title }}</h3>
+          <p class="feature-card__body">{{ card.body }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ── BRAND CAROUSEL ─────────────────────────────── -->
+<div class="brands-section">
+  <div class="container">
+    <p class="section-label brands-section__label">Mărci disponibile</p>
+  </div>
+  <div class="brands-carousel" aria-hidden="true">
+    <div class="brands-track">
+      @for (b of brandMarquee; track $index) {
+        <span class="brand-name">{{ b }}</span>
+      }
+    </div>
+  </div>
+</div>
+
+<!-- ── ADĂUGATE RECENT ────────────────────────────── -->
+<section class="section recent-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Adăugate recent</span>
+      <h2 class="section-title">Cele mai noi mașini în stoc</h2>
+      <p class="section-subtitle">Actualizăm stocul săptămânal.</p>
+    </div>
+
+    @if (loadingFeatured()) {
+      <div class="cars-grid">
+        @for (i of skeletonArr; track i) {
+          <div class="skeleton-card">
+            <div class="skeleton skeleton--img"></div>
+            <div class="skeleton-card__body">
+              <div class="skeleton" style="height:18px; width:65%"></div>
+              <div class="skeleton" style="height:26px; width:40%; margin-top:8px"></div>
+              <div class="skeleton" style="height:14px; margin-top:8px"></div>
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (featuredCars().length) {
+      <div class="cars-grid">
+        @for (car of featuredCars(); track car.id) {
+          <app-car-card [car]="car" />
+        }
+      </div>
+    }
+
+    <div class="section__cta">
+      <a routerLink="/auto-stoc" class="btn-outline">
+        Vezi toate mașinile
+      </a>
+    </div>
+  </div>
+</section>

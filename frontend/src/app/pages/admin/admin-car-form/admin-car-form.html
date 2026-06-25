@@ -1,0 +1,182 @@
+<div class="admin-form-page">
+  <header class="admin-bar">
+    <a [routerLink]="'/admin-' + adminSlug + '/dashboard'" class="btn-outline">← Înapoi</a>
+    <span class="admin-bar__title">{{ isEdit() ? 'Editează mașina' : 'Mașină nouă' }}</span>
+  </header>
+
+  <form class="admin-form container" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="admin-form__grid">
+      <!-- General -->
+      <div class="admin-form__section">
+        <h2 class="admin-form__section-title">Informații generale</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Brand *</label>
+            <input type="text" formControlName="brand" placeholder="BMW" />
+          </div>
+          <div class="form-group">
+            <label>Model *</label>
+            <input type="text" formControlName="model" placeholder="X6 M" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Slug (URL) *</label>
+          <input type="text" formControlName="slug" placeholder="bmw-x6-m" />
+        </div>
+      </div>
+
+      <!-- Technical -->
+      <div class="admin-form__section">
+        <h2 class="admin-form__section-title">Date tehnice</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>An *</label>
+            <input type="number" formControlName="year" />
+          </div>
+          <div class="form-group">
+            <label>Km *</label>
+            <input type="number" formControlName="km" />
+          </div>
+          <div class="form-group">
+            <label>Putere (CP)</label>
+            <input type="number" formControlName="horsepower" />
+          </div>
+          <div class="form-group">
+            <label>Capacitate (cm³)</label>
+            <input type="number" formControlName="engine_cm3" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Combustibil *</label>
+            <select formControlName="fuel_type">
+              <option value="benzina">Benzină</option>
+              <option value="diesel">Diesel</option>
+              <option value="hybrid">Hibrid</option>
+              <option value="electric">Electric</option>
+              <option value="gpl">GPL</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Transmisie *</label>
+            <select formControlName="transmission">
+              <option value="automata">Automată</option>
+              <option value="manuala">Manuală</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing -->
+      <div class="admin-form__section">
+        <h2 class="admin-form__section-title">Prețuri</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preț (EUR) *</label>
+            <input type="number" formControlName="price" />
+          </div>
+          <div class="form-group">
+            <label>Rată lunară (EUR)</label>
+            <input type="number" formControlName="monthly_rate" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>TVA</label>
+          <select formControlName="tva_type">
+            <option value="nedeductibil">Nedeductibil</option>
+            <option value="deductibil">Deductibil</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="admin-form__section">
+        <h2 class="admin-form__section-title">Descriere</h2>
+        <div class="form-group">
+          <textarea formControlName="description" rows="6" placeholder="Descriere mașină..."></textarea>
+        </div>
+      </div>
+
+      <!-- Display -->
+      <div class="admin-form__section">
+        <h2 class="admin-form__section-title">Afișare</h2>
+        <div class="form-checkboxes">
+          <label class="checkbox"><input type="checkbox" formControlName="is_featured" /> Afișat pe homepage (Adăugate recent)</label>
+          <label class="checkbox"><input type="checkbox" formControlName="is_top_seller" /> Top vânzări</label>
+        </div>
+        <div class="form-group">
+          <label>Ordine sortare</label>
+          <input type="number" formControlName="sort_order" />
+        </div>
+      </div>
+    </div>
+
+    @if (error()) { <p class="admin-form__error">{{ error() }}</p> }
+
+    <div class="admin-form__submit">
+      <button type="submit" class="btn-primary" [disabled]="saving() || form.invalid">
+        {{ saving() ? 'Se salvează...' : (isEdit() ? 'Salvează modificările' : 'Creează mașina') }}
+      </button>
+    </div>
+  </form>
+
+  @if (isEdit()) {
+    <section class="image-manager container">
+      <h2 class="image-manager__title">Imagini</h2>
+      <p class="image-manager__hint">Prima imagine marcată ca Copertă apare în listing. Faceți clic pe o imagine pentru a o seta ca și copertă.</p>
+
+      <div
+        class="dropzone"
+        [class.dropzone--over]="dragOver()"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave()"
+        (drop)="onDrop($event)"
+      >
+        <input
+          type="file"
+          id="image-upload"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          (change)="onFileSelect($event)"
+          class="dropzone__input"
+        />
+        <label for="image-upload" class="dropzone__label">
+          @if (uploading()) {
+            <span class="dropzone__uploading">Se încarcă...</span>
+          } @else {
+            <span class="dropzone__icon">+</span>
+            <span>Trageți imagini aici sau <strong>click pentru a selecta</strong></span>
+            <span class="dropzone__meta">JPG, PNG, WebP · max 10 MB/fișier</span>
+          }
+        </label>
+      </div>
+
+      @if (uploadError()) {
+        <p class="image-manager__error">{{ uploadError() }}</p>
+      }
+
+      @if (carImages().length > 0) {
+        <div class="image-grid-admin">
+          @for (img of carImages(); track img.id) {
+            <div class="image-item-admin" [class.image-item-admin--cover]="img.is_cover">
+              <img [src]="imageUrl(img.filename)" [alt]="'Imagine ' + img.sort_order" loading="lazy" />
+              @if (img.is_cover) {
+                <span class="image-item-admin__badge">Copertă</span>
+              }
+              <div class="image-item-admin__actions">
+                @if (!img.is_cover) {
+                  <button type="button" class="image-item-admin__btn image-item-admin__btn--cover" (click)="setCover(img)" title="Setează ca și copertă">
+                    ★
+                  </button>
+                }
+                <button type="button" class="image-item-admin__btn image-item-admin__btn--delete" (click)="deleteImage(img)" title="Șterge">
+                  ✕
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </section>
+  }
+</div>

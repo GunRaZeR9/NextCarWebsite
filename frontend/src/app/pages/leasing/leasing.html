@@ -1,0 +1,55 @@
+<div class="static-page container">
+  <h1 class="static-page__title">Leasing auto</h1>
+
+  @if (content()) {
+    <div class="static-page__content">
+      <p>{{ content()!['intro'] }}</p>
+    </div>
+  } @else {
+    <div class="static-info">
+      <p class="static-info__intro">
+        Conduceți mașina visată astăzi, cu plăți lunare fixe și avantaje fiscale.
+        Leasingul operațional și financiar disponibil pentru persoane fizice și juridice.
+      </p>
+
+      <div class="static-info__features">
+        <div class="static-info__feature">
+          <div class="static-info__feature-icon">💳</div>
+          <h3>Fără avans mare</h3>
+          <p>Intrați în posesia mașinii cu un avans minim.</p>
+        </div>
+        <div class="static-info__feature">
+          <div class="static-info__feature-icon">🔄</div>
+          <h3>Upgrade ușor</h3>
+          <p>Schimbați mașina la finalul contractului fără bătăi de cap.</p>
+        </div>
+        <div class="static-info__feature">
+          <div class="static-info__feature-icon">📋</div>
+          <h3>TVA deductibil</h3>
+          <p>Avantaje fiscale semnificative pentru firme.</p>
+        </div>
+        <div class="static-info__feature">
+          <div class="static-info__feature-icon">🛡️</div>
+          <h3>Asigurare inclusă</h3>
+          <p>Opțional: RCA și CASCO incluse în rată.</p>
+        </div>
+      </div>
+
+      <div class="static-info__steps">
+        <h2>Procesul de leasing</h2>
+        <ol>
+          <li><strong>Alege modelul</strong> — Orice mașină din stocul nostru.</li>
+          <li><strong>Stabilim termenii</strong> — Durată, avans și rată lunară.</li>
+          <li><strong>Aprobarea finanțatorului</strong> — Durează 1–3 zile lucrătoare.</li>
+          <li><strong>Semnezi și conduci</strong> — Contractul se semnează la sediu.</li>
+        </ol>
+      </div>
+
+      <div class="static-info__cta">
+        <p>Calculăm împreună cea mai avantajoasă variantă de leasing pentru tine.</p>
+        <a routerLink="/contact" class="btn-primary">Contactează-ne</a>
+        <a routerLink="/auto-stoc" class="btn-outline">Alege mașina ta</a>
+      </div>
+    </div>
+  }
+</div>

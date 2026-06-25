@@ -1,0 +1,37 @@
+:root {
+  --color-primary:       #C8A95A;
+  --color-primary-dark:  #A8893A;
+  --color-primary-light: #D9BF7A;
+
+  --color-bg:            #0A0A0C;
+  --color-surface:       #141418;
+  --color-surface-2:     #1E1E24;
+  --color-surface-3:     #26262E;
+  --color-border:        #2A2A32;
+  --color-border-light:  #363640;
+
+  --color-text-primary:  #F5F5F7;
+  --color-text-secondary:#C8C8CC;
+  --color-text-muted:    #8E8E9A;
+  --color-text-disabled: #555560;
+
+  --color-accent:        #E8F4FD;
+  --color-success:       #22C55E;
+  --color-error:         #EF4444;
+  --color-warning:       #F59E0B;
+}
+
+// SCSS aliases for use in component stylesheets
+$primary:        var(--color-primary);
+$primary-dark:   var(--color-primary-dark);
+$primary-light:  var(--color-primary-light);
+$bg:             var(--color-bg);
+$surface:        var(--color-surface);
+$surface-2:      var(--color-surface-2);
+$surface-3:      var(--color-surface-3);
+$border:         var(--color-border);
+$text:           var(--color-text-primary);
+$text-secondary: var(--color-text-secondary);
+$text-muted:     var(--color-text-muted);
+$success:        var(--color-success);
+$error:          var(--color-error);

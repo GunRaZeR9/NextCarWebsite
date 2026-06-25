@@ -1,0 +1,55 @@
+<div class="static-page container">
+  <h1 class="static-page__title">Finanțare auto</h1>
+
+  @if (content()) {
+    <div class="static-page__content">
+      <p>{{ content()!['intro'] }}</p>
+    </div>
+  } @else {
+    <div class="static-info">
+      <p class="static-info__intro">
+        Obțineți finanțarea pentru mașina dorită rapid și transparent.
+        Colaborăm cu principalele bănci din România pentru a vă oferi cele mai avantajoase rate.
+      </p>
+
+      <div class="static-info__features">
+        <div class="static-info__feature">
+          <div class="static-info__feature-icon">⚡</div>
+          <h3>Aprobare rapidă</h3>
+          <p>Răspuns în 24 de ore. Fără birocrație inutilă.</p>
+        </div>
+        <div class="static-info__feature">
+          <div class="static-info__feature-icon">📊</div>
+          <h3>Rate flexibile</h3>
+          <p>Avans de la 10%, durate între 12 și 84 de luni.</p>
+        </div>
+        <div class="static-info__feature">
+          <div class="static-info__feature-icon">🏦</div>
+          <h3>Parteneri bancari</h3>
+          <p>BCR, BRD, Raiffeisen și alte bănci de top.</p>
+        </div>
+        <div class="static-info__feature">
+          <div class="static-info__feature-icon">🔒</div>
+          <h3>Fără costuri ascunse</h3>
+          <p>Toate taxele și comisioanele comunicate înainte de semnare.</p>
+        </div>
+      </div>
+
+      <div class="static-info__steps">
+        <h2>Cum funcționează</h2>
+        <ol>
+          <li><strong>Alege mașina</strong> — Selectează vehiculul din stocul nostru.</li>
+          <li><strong>Completezi cererea</strong> — Formularul online durează 5 minute.</li>
+          <li><strong>Primești oferta</strong> — Comparăm ofertele de la mai multe bănci.</li>
+          <li><strong>Ridici mașina</strong> — Semnezi și pleci acasă cu mașina ta.</li>
+        </ol>
+      </div>
+
+      <div class="static-info__cta">
+        <p>Vrei să afli rata lunară estimativă? Contactează-ne acum.</p>
+        <a routerLink="/contact" class="btn-primary">Solicită ofertă personalizată</a>
+        <a routerLink="/auto-stoc" class="btn-outline">Vezi mașinile disponibile</a>
+      </div>
+    </div>
+  }
+</div>
